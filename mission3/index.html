@@ -1,0 +1,1013 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BONOFUL | Admin Dashboard</title>
+
+<style>
+:root {
+  --bg: #f5f7f4;
+  --panel: #ffffff;
+  --text: #20352b;
+  --muted: #718078;
+  --line: #e6ebe6;
+  --green: #214b38;
+  --soft: #eef5ef;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+body.dark {
+  --bg: #121a16;
+  --panel: #1d2922;
+  --text: #e9f1ec;
+  --muted: #a2b2a8;
+  --line: #34453a;
+  --soft: #26372d;
+}
+
+.app {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+  width: 250px;
+  background: #193b2c;
+  color: white;
+  padding: 26px 18px;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
+.logo {
+  font-family: Georgia, serif;
+  font-size: 28px;
+  letter-spacing: 2px;
+  font-weight: bold;
+}
+
+.logo small {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: #b9d0c0;
+  margin-top: 5px;
+}
+
+.nav {
+  margin-top: 36px;
+}
+
+.nav a {
+  display: flex;
+  gap: 13px;
+  padding: 13px;
+  color: #c8d7cd;
+  text-decoration: none;
+  border-radius: 12px;
+  margin: 5px 0;
+}
+
+.nav a.active,
+.nav a:hover {
+  background: #315642;
+  color: white;
+}
+
+.sidefoot {
+  margin-top: auto;
+  color: #adc4b5;
+  font-size: 12px;
+}
+
+/* MAIN */
+
+main {
+  flex: 1;
+  min-width: 0;
+  padding: 28px;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 28px;
+}
+
+.topbar h1 {
+  font-size: 23px;
+  margin: 0;
+}
+
+.subtitle {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 5px;
+}
+
+.topactions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.search {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  padding: 11px;
+  border-radius: 12px;
+  width: 240px;
+  color: var(--text);
+}
+
+.iconbtn {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--text);
+  border-radius: 12px;
+  padding: 10px 13px;
+  cursor: pointer;
+}
+
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.avatar {
+  width: 39px;
+  height: 39px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #d9a441;
+  color: #20352b;
+  font-weight: bold;
+}
+
+.menuBtn {
+  display: none;
+}
+
+/* STATS */
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.stat {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  padding: 20px;
+}
+
+.stathead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.staticon {
+  background: var(--soft);
+  border-radius: 11px;
+  padding: 9px;
+}
+
+.value {
+  font-size: 27px;
+  font-weight: bold;
+  margin: 17px 0 7px;
+}
+
+.trend {
+  font-size: 12px;
+  color: #278357;
+}
+
+.warn {
+  color: #b87922;
+}
+
+/* CONTENT LAYOUT */
+
+.layout {
+  display: grid;
+  grid-template-columns: 1.7fr 1fr;
+  gap: 18px;
+  margin-top: 22px;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  padding: 21px;
+}
+
+.paneltitle {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.paneltitle h2 {
+  font-size: 16px;
+  margin: 0;
+}
+
+.paneltitle p {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 5px;
+}
+
+/* CHART */
+
+.chart {
+  height: 230px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+  gap: 10px;
+  padding: 18px 8px 28px;
+  border-bottom: 1px solid var(--line);
+}
+
+.barwrap {
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  flex: 1;
+  justify-content: center;
+}
+
+.bar {
+  width: 70%;
+  max-width: 35px;
+  background: #79a78a;
+  border-radius: 7px 7px 2px 2px;
+  position: relative;
+  transition: 0.2s;
+}
+
+.bar:hover {
+  background: #d9a441;
+}
+
+.bar::after {
+  content: attr(data-label);
+  position: absolute;
+  bottom: -25px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.legend {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 14px;
+}
+
+/* PRODUCTS */
+
+.products {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+}
+
+.product {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.prodicon {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: #f6e9c8;
+  display: grid;
+  place-items: center;
+  font-size: 23px;
+}
+
+.prodname {
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.prodsub {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.prodright {
+  margin-left: auto;
+  text-align: right;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.stock {
+  font-size: 11px;
+  color: #b7791f;
+  margin-top: 4px;
+}
+
+.stock.ok {
+  color: #278357;
+}
+
+/* ORDERS */
+
+.tablepanel {
+  margin-top: 22px;
+}
+
+.tablewrap {
+  overflow-x: auto;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 700px;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 13px 12px;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+}
+
+th {
+  font-size: 11px;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.customer {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.miniavatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--soft);
+  display: grid;
+  place-items: center;
+}
+
+.badge {
+  padding: 5px 9px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+.pending {
+  background: #fff2d7;
+  color: #9c6817;
+}
+
+.delivered {
+  background: #e1f5e8;
+  color: #26734c;
+}
+
+.cancelled {
+  background: #fde4e4;
+  color: #a43d3d;
+}
+
+footer {
+  text-align: center;
+  padding: 22px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.overlay {
+  display: none;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1100px) {
+  .cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media(max-width:720px) {
+  .sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: -270px;
+    width: 250px;
+    z-index: 20;
+    transition: left 0.25s;
+  }
+
+  .sidebar.open {
+    left: 0;
+  }
+
+  .overlay.show {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.4);
+    z-index: 15;
+  }
+
+  .menuBtn {
+    display: inline-block;
+  }
+
+  main {
+    padding: 20px 15px;
+  }
+
+  .topbar {
+    align-items: flex-start;
+  }
+
+  .search {
+    width: 38vw;
+  }
+
+  .profile span {
+    display: none;
+  }
+
+  .cards {
+    gap: 12px;
+  }
+
+  .stat {
+    padding: 16px;
+  }
+
+  .value {
+    font-size: 22px;
+  }
+
+  .panel {
+    padding: 16px;
+  }
+}
+
+@media(max-width:420px) {
+  .cards {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .search {
+    width: 30vw;
+  }
+
+  .value {
+    font-size: 19px;
+  }
+
+  .profile {
+    display: none;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+
+<div class="app">
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar" id="sidebar">
+
+<div class="logo">
+BONOFUL
+<small>ORGANIC HONEY</small>
+</div>
+
+<nav class="nav">
+
+<a class="active" href="#dashboard">
+<span>▦</span> Dashboard
+</a>
+
+<a href="#orders">
+<span>▤</span> Orders
+</a>
+
+<a href="#products">
+<span>♧</span> Products
+</a>
+
+<a href="#customers">
+<span>♙</span> Customers
+</a>
+
+<a href="#settings">
+<span>⚙</span> Settings
+</a>
+
+</nav>
+
+<div class="sidefoot">
+A little sweetness,<br>
+straight from nature. 🍯
+</div>
+
+</aside>
+
+<!-- MAIN CONTENT -->
+
+<main>
+
+<!-- TOPBAR -->
+
+<header class="topbar">
+
+<div>
+<button class="iconbtn menuBtn" onclick="toggleMenu()">☰</button>
+
+<h1>Dashboard Overview</h1>
+
+<div class="subtitle">
+Here's what's happening with your store today.
+</div>
+</div>
+
+<div class="topactions">
+
+<input
+class="search"
+id="search"
+placeholder="Search orders..."
+oninput="filterOrders()"
+>
+
+<button class="iconbtn" title="Notifications">♧</button>
+
+<button
+class="iconbtn"
+onclick="toggleTheme()"
+title="Dark mode"
+>◐</button>
+
+<div class="profile">
+<div class="avatar">A</div>
+<span>Admin</span>
+</div>
+
+</div>
+</header>
+
+<!-- STATS -->
+
+<section class="cards">
+
+<div class="stat">
+<div class="stathead">
+Today's Sales
+<span class="staticon">৳</span>
+</div>
+
+<div class="value">৳12,450</div>
+
+<div class="trend">
+↗ 12.5% vs yesterday
+</div>
+</div>
+
+<div class="stat">
+<div class="stathead">
+Total Orders
+<span class="staticon">▤</span>
+</div>
+
+<div class="value">28</div>
+
+<div class="trend">
+↗ 8 new this week
+</div>
+</div>
+
+<div class="stat">
+<div class="stathead">
+New Customers
+<span class="staticon">♙</span>
+</div>
+
+<div class="value">09</div>
+
+<div class="trend">
+↗ this week
+</div>
+</div>
+
+<div class="stat">
+<div class="stathead">
+Pending Orders
+<span class="staticon">◷</span>
+</div>
+
+<div class="value">06</div>
+
+<div class="trend warn">
+Needs your attention
+</div>
+</div>
+
+</section>
+
+<!-- CHART + PRODUCTS -->
+
+<div class="layout">
+
+<section class="panel">
+
+<div class="paneltitle">
+
+<div>
+<h2>Sales Overview</h2>
+<p>Weekly revenue at a glance</p>
+</div>
+
+<select class="iconbtn">
+<option>This Week</option>
+<option>This Month</option>
+</select>
+
+</div>
+
+<div class="chart">
+
+<div class="barwrap">
+<div class="bar" style="height:42%" data-label="Sat"></div>
+</div>
+
+<div class="barwrap">
+<div class="bar" style="height:58%" data-label="Sun"></div>
+</div>
+
+<div class="barwrap">
+<div class="bar" style="height:49%" data-label="Mon"></div>
+</div>
+
+<div class="barwrap">
+<div class="bar" style="height:78%" data-label="Tue"></div>
+</div>
+
+<div class="barwrap">
+<div class="bar" style="height:66%" data-label="Wed"></div>
+</div>
+
+<div class="barwrap">
+<div class="bar" style="height:92%" data-label="Thu"></div>
+</div>
+
+<div class="barwrap">
+<div class="bar" style="height:73%" data-label="Fri"></div>
+</div>
+
+</div>
+
+<div class="legend">
+▰ Daily revenue · Sat–Fri
+</div>
+
+</section>
+
+<!-- TOP PRODUCTS -->
+
+<section class="panel" id="products">
+
+<div class="paneltitle">
+<div>
+<h2>Top Products</h2>
+<p>Popular honey packages</p>
+</div>
+</div>
+
+<div class="products">
+
+<div class="product">
+
+<div class="prodicon">🍯</div>
+
+<div>
+<div class="prodname">Sundarbans Honey · 500g</div>
+<div class="prodsub">24 sold this month</div>
+</div>
+
+<div class="prodright">
+৳950
+<div class="stock">4 left</div>
+</div>
+
+</div>
+
+<div class="product">
+
+<div class="prodicon">🐝</div>
+
+<div>
+<div class="prodname">Sundarbans Honey · 1kg</div>
+<div class="prodsub">18 sold this month</div>
+</div>
+
+<div class="prodright">
+৳1,750
+<div class="stock">8 left</div>
+</div>
+
+</div>
+
+<div class="product">
+
+<div class="prodicon">🌼</div>
+
+<div>
+<div class="prodname">Mustard Flower Honey · 500g</div>
+<div class="prodsub">15 sold this month</div>
+</div>
+
+<div class="prodright">
+৳650
+<div class="stock ok">21 in stock</div>
+</div>
+
+</div>
+
+<div class="product">
+
+<div class="prodicon">🌿</div>
+
+<div>
+<div class="prodname">Black Seed Honey · 250g</div>
+<div class="prodsub">12 sold this month</div>
+</div>
+
+<div class="prodright">
+৳550
+<div class="stock ok">17 in stock</div>
+</div>
+
+</div>
+
+</div>
+</section>
+
+</div>
+
+<!-- ORDERS TABLE -->
+
+<section class="panel tablepanel" id="orders">
+
+<div class="paneltitle">
+
+<div>
+<h2>Recent Orders</h2>
+<p>Latest customer orders</p>
+</div>
+
+</div>
+
+<div class="tablewrap">
+
+<table id="orderTable">
+
+<thead>
+
+<tr>
+<th>Order ID</th>
+<th>Customer</th>
+<th>Date</th>
+<th>Product</th>
+<th>Amount</th>
+<th>Status</th>
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr>
+<td>#BF-1048</td>
+
+<td>
+<div class="customer">
+<div class="miniavatar">NJ</div>
+Nusrat Jahan
+</div>
+</td>
+
+<td>27 Nov 2026</td>
+<td>Honey · 500g</td>
+<td>৳950</td>
+<td><span class="badge pending">Pending</span></td>
+</tr>
+
+<tr>
+<td>#BF-1047</td>
+
+<td>
+<div class="customer">
+<div class="miniavatar">TA</div>
+Tanvir Ahmed
+</div>
+</td>
+
+<td>27 Nov 2026</td>
+<td>Honey · 1kg</td>
+<td>৳1,750</td>
+<td><span class="badge delivered">Delivered</span></td>
+</tr>
+
+<tr>
+<td>#BF-1046</td>
+
+<td>
+<div class="customer">
+<div class="miniavatar">SR</div>
+Sadia Rahman
+</div>
+</td>
+
+<td>26 Nov 2026</td>
+<td>Mustard Honey · 500g</td>
+<td>৳650</td>
+<td><span class="badge cancelled">Cancelled</span></td>
+</tr>
+
+<tr>
+<td>#BF-1045</td>
+
+<td>
+<div class="customer">
+<div class="miniavatar">MH</div>
+Mahmud Hasan
+</div>
+</td>
+
+<td>26 Nov 2026</td>
+<td>Honey · 500g × 2</td>
+<td>৳1,900</td>
+<td><span class="badge delivered">Delivered</span></td>
+</tr>
+
+<tr>
+<td>#BF-1044</td>
+
+<td>
+<div class="customer">
+<div class="miniavatar">FA</div>
+Farzana Akter
+</div>
+</td>
+
+<td>25 Nov 2026</td>
+<td>Black Seed Honey · 250g</td>
+<td>৳550</td>
+<td><span class="badge pending">Pending</span></td>
+</tr>
+
+<tr>
+<td>#BF-1043</td>
+
+<td>
+<div class="customer">
+<div class="miniavatar">RI</div>
+Rakibul Islam
+</div>
+</td>
+
+<td>25 Nov 2026</td>
+<td>Honey · 1kg</td>
+<td>৳1,750</td>
+<td><span class="badge delivered">Delivered</span></td>
+</tr>
+
+</tbody>
+</table>
+
+</div>
+
+</section>
+
+<footer>
+© 2026 BONOFUL Admin Dashboard · Demo Data
+</footer>
+
+</main>
+</div>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+function toggleMenu() {
+
+document.getElementById("sidebar")
+.classList.toggle("open");
+
+document.getElementById("overlay")
+.classList.toggle("show");
+
+}
+
+function toggleTheme() {
+
+document.body.classList.toggle("dark");
+
+}
+
+function filterOrders() {
+
+let query = document
+.getElementById("search")
+.value.toLowerCase();
+
+let rows = document.querySelectorAll(
+"#orderTable tbody tr"
+);
+
+rows.forEach(function(row) {
+
+let text = row.innerText.toLowerCase();
+
+row.style.display = text.includes(query)
+? ""
+: "none";
+
+});
+
+}
+
+document.querySelectorAll(".nav a")
+.forEach(function(link) {
+
+link.addEventListener("click", function() {
+
+document.querySelectorAll(".nav a")
+.forEach(function(item) {
+item.classList.remove("active");
+});
+
+link.classList.add("active");
+
+if (window.innerWidth <= 720) {
+toggleMenu();
+}
+
+});
+
+});
+
+</script>
+
+</body>
+</html>
